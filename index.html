@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="description" content="Enter letters to generate all possible valid words with multiple meanings. Automatically omits numbers, spaces, and special characters." />
+  <title>LexiForge — Letter to Words &amp; Multiple Meanings</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">Aa</div>
+          <div class="brand-text">
+            <h1>LexiForge</h1>
+            <p class="brand-subtitle">Letters to Words &amp; Multiple Meanings</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="savedToggleBtn" class="icon-pill-btn" aria-pressed="false" title="Show bookmarked words">
+            <span class="btn-icon" aria-hidden="true">&#9733;</span>
+            <span class="btn-label">Saved</span>
+            <span id="savedCountBadge" class="mini-badge">0</span>
+          </button>
+          <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+            <span id="themeIcon" aria-hidden="true">&#9790;</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- Hero Letter Input Panel -->
+      <section class="input-panel" aria-label="Letter input">
+        <div class="input-header">
+          <div>
+            <h2>Enter Letters</h2>
+            <p class="helper-note">Only <strong>A–Z letters</strong> are accepted. Numbers, spaces &amp; special keys are automatically omitted.</p>
+          </div>
+          <div class="sample-chips" aria-label="Try sample letters">
+            <span class="sample-label">Try:</span>
+            <button type="button" class="chip-btn sample-btn" data-sample="listen">listen</button>
+            <button type="button" class="chip-btn sample-btn" data-sample="earth">earth</button>
+            <button type="button" class="chip-btn sample-btn" data-sample="spare">spare</button>
+            <button type="button" class="chip-btn sample-btn" data-sample="stream">stream</button>
+          </div>
+        </div>
+
+        <div class="input-box-wrap">
+          <label for="letterInput" class="sr-only">Enter letters only</label>
+          <input
+            id="letterInput"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="18"
+            placeholder="Type letters here (e.g. t a p e)..."
+            aria-describedby="sanitizeStatus"
+          />
+          <div class="input-actions">
+            <button type="button" id="shuffleBtn" class="action-btn" title="Shuffle letter tiles" disabled>
+              Shuffle
+            </button>
+            <button type="button" id="clearBtn" class="action-btn action-btn-secondary" title="Clear input" disabled>
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Omission / Sanitization Feedback -->
+        <div id="sanitizeStatus" class="sanitize-status" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="sanitizeMessage">Waiting for letters — non-letter keys will be filtered out automatically.</span>
+        </div>
+
+        <!-- Visual Letter Tiles -->
+        <div id="letterTilesWrap" class="letter-tiles-wrap" aria-label="Accepted letters">
+          <div id="letterTiles" class="letter-tiles"></div>
+          <div id="letterCountPill" class="letter-count-pill hidden">0 letters</div>
+        </div>
+      </section>
+
+      <!-- Filter & Sort Bar -->
+      <section class="controls-bar" aria-label="Filter and sort results">
+        <div class="control-group" role="tablist" aria-label="Match mode">
+          <button type="button" class="seg-btn active" data-mode="all" role="tab" aria-selected="true">All Words</button>
+          <button type="button" class="seg-btn" data-mode="anagram" role="tab" aria-selected="false">Full Anagrams</button>
+          <button type="button" class="seg-btn" data-mode="exact" role="tab" aria-selected="false">Exact Sequence</button>
+        </div>
+
+        <div class="control-selects">
+          <label class="select-wrap">
+            <span>Min length</span>
+            <select id="minLengthSelect" aria-label="Minimum word length">
+              <option value="2" selected>2+ letters</option>
+              <option value="3">3+ letters</option>
+              <option value="4">4+ letters</option>
+              <option value="5">5+ letters</option>
+            </select>
+          </label>
+
+          <label class="select-wrap">
+            <span>Part of speech</span>
+            <select id="posSelect" aria-label="Filter by part of speech">
+              <option value="all" selected>All types</option>
+              <option value="noun">Noun</option>
+              <option value="verb">Verb</option>
+              <option value="adjective">Adjective</option>
+              <option value="adverb">Adverb</option>
+            </select>
+          </label>
+
+          <label class="select-wrap">
+            <span>Sort</span>
+            <select id="sortSelect" aria-label="Sort results">
+              <option value="relevance" selected>Best Match &amp; Length</option>
+              <option value="meanings">Most Meanings</option>
+              <option value="alpha">Alphabetical (A–Z)</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- Stats Summary -->
+      <div id="resultsMeta" class="results-meta hidden">
+        <span id="resultsCountText"></span>
+        <span id="apiStatusText" class="api-status"></span>
+      </div>
+
+      <!-- Responsive Content Layout: Results Grid + Desktop Inspector -->
+      <div class="workspace-grid">
+        <section class="results-section" aria-label="Generated words and meanings">
+          <div id="emptyState" class="empty-state">
+            <div class="empty-illustration" aria-hidden="true">A &#8594; Z</div>
+            <h3>Start typing any letters</h3>
+            <p>
+              Enter letters like <strong>tape</strong>, <strong>listen</strong>, or even scrambled letters with numbers/symbols like
+              <code>s7t!a@r</code> — we’ll keep only the letters and show every valid word with all its meanings.
+            </p>
+          </div>
+
+          <div id="resultsList" class="results-grid" aria-live="polite"></div>
+        </section>
+
+        <!-- Detail Inspector (Side Panel on Desktop, Bottom Sheet / Modal on Phone) -->
+        <aside id="inspectorPanel" class="inspector-panel" aria-label="Detailed word meanings">
+          <div class="inspector-placeholder" id="inspectorPlaceholder">
+            <div class="placeholder-icon" aria-hidden="true">&#128214;</div>
+            <h3>Word Meaning Inspector</h3>
+            <p>Select any generated word card to inspect all parts of speech, definitions, usage examples, and synonyms.</p>
+          </div>
+          <div id="inspectorContent" class="inspector-content hidden"></div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Sheet Backdrop -->
+    <div id="sheetBackdrop" class="sheet-backdrop hidden" aria-hidden="true"></div>
+  </div>
+
+  <script src="dictionary.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

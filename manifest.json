@@ -1,0 +1,9 @@
+{
+  "name": "LexiForge — Word & Multiple Meaning Finder",
+  "short_name": "LexiForge",
+  "description": "Enter letters only to generate all possible valid words and explore their multiple meanings on phone and desktop.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5"
+}
