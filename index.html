@@ -3,23 +3,148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta name="theme-color" content="#d97706" />
   <meta name="description" content="Enter letters to generate all possible valid words with multiple meanings. Automatically omits numbers, spaces, and special characters." />
   <title>LexiForge — Letter to Words &amp; Multiple Meanings</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" type="image/png" href="./icon.png" />
 
+  <style>
+    /* Non-Blue Warm Amber Gold & Slate Theme + Clean Header Spacing */
+    :root,
+    [data-theme="light"] {
+      --primary: #d97706;
+      --primary-hover: #b45309;
+      --accent: #059669;
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-2: #f5f0e8;
+      --border: #e6dfd3;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --ring: rgba(217, 119, 6, 0.25);
+    }
+
+    [data-theme="dark"] {
+      --primary: #f59e0b;
+      --primary-hover: #fbbf24;
+      --accent: #10b981;
+      --bg: #121110;
+      --surface: #1c1a17;
+      --surface-2: #26231f;
+      --border: #36312b;
+      --text: #f5f5f4;
+      --text-muted: #a8a29e;
+      --ring: rgba(245, 158, 11, 0.28);
+    }
+
+    body {
+      background-color: var(--bg) !important;
+      color: var(--text) !important;
+    }
+
+    .topbar {
+      background: var(--surface) !important;
+      border-bottom: 1px solid var(--border) !important;
+      padding: 12px 20px !important;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 16px !important;
+    }
+
+    .brand {
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+    }
+
+    .brand-logo {
+      width: 44px !important;
+      height: 44px !important;
+      min-width: 44px !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      background: linear-gradient(135deg, #d97706, #b45309) !important;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28) !important;
+      padding: 0 !important;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-text h1 {
+      margin: 0 !important;
+      font-size: 1.25rem !important;
+      line-height: 1.2 !important;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0 0 !important;
+      font-size: 0.82rem !important;
+      color: var(--text-muted) !important;
+    }
+
+    .topbar-actions {
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+    }
+
+    .input-panel,
+    .inspector-panel,
+    .word-card,
+    .empty-state {
+      background: var(--surface) !important;
+      border-color: var(--border) !important;
+    }
+
+    .seg-btn.active,
+    .action-btn:not(.action-btn-secondary):not(:disabled),
+    .mini-badge {
+      background: var(--primary) !important;
+      border-color: var(--primary) !important;
+      color: #1c1917 !important;
+      font-weight: 600 !important;
+    }
+
+    .chip-btn:hover,
+    .icon-pill-btn:hover,
+    .icon-btn:hover {
+      border-color: var(--primary) !important;
+      color: var(--primary) !important;
+    }
+
+    #letterInput:focus,
+    .select-wrap select:focus {
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 3px var(--ring) !important;
+    }
+
+    .status-dot {
+      background: var(--accent) !important;
+    }
+  </style>
 </head>
 <body>
   <div class="app-shell">
     <!-- Top Navigation Bar -->
     <header class="topbar">
       <div class="topbar-inner">
-        <div class="brand-logo" aria-hidden="true">
-  <img src="./icon.png" alt="LexiForge Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;" />
-</div>
-          <div class="brand-logo" aria-hidden="true">B</div>
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <img src="./icon.png" alt="LexiForge Logo" />
+          </div>
           <div class="brand-text">
             <h1>LexiForge</h1>
             <p class="brand-subtitle">Letters to Words &amp; Multiple Meanings</p>
